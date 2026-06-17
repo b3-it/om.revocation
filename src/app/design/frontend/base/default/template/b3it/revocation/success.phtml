@@ -1,0 +1,16 @@
+<?php /** @var B3it_Revocation_Block_Success $this */ ?>
+
+<div class="page-title">
+    <h1><?php echo $this->__('Revocation Received') ?></h1>
+</div>
+
+<div class="revocation-success">
+    <p><?php echo $this->__('Your online revocation has been submitted successfully.') ?></p>
+    <p><?php echo $this->__('You will shortly receive a confirmation by email with the date and time of receipt of your revocation.') ?></p>
+</div>
+
+<div class="buttons-set">
+    <a class="button" href="<?php echo $this->escapeUrl($this->getUrl('/')) ?>">
+        <?php echo $this->__('Back to Home') ?>
+    </a>
+</div>

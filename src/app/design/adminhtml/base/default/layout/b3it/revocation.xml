@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE layout>
+<layout version="0.1.0">
+
+    <adminhtml_revocation_index>
+        <reference name="content">
+            <block type="b3it_revocation/adminhtml_revocation"
+                   name="b3it_revocation_adminhtml_revocation"/>
+        </reference>
+    </adminhtml_revocation_index>
+
+    <adminhtml_revocation_view>
+        <reference name="content">
+            <block type="b3it_revocation/adminhtml_revocation_view"
+                   name="b3it_revocation_adminhtml_revocation_view">
+                <block type="b3it_revocation/adminhtml_revocation_view_form"
+                       name="b3it_revocation_adminhtml_revocation_view_form"/>
+            </block>
+        </reference>
+    </adminhtml_revocation_view>
+
+</layout>

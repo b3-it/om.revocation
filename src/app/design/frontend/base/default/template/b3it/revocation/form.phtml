@@ -1,0 +1,221 @@
+<?php /** @noinspection PhpUnhandledExceptionInspection */
+/** @var B3it_Revocation_Block_Revocation $this */
+$prefill    = $this->getPrefillData();
+$orderItems = $this->getOrderItems();
+$formAction = $this->getFormActionUrl();
+
+$val = function (string $key) use ($prefill): string {
+    return isset($prefill[$key]) ? $this->escapeHtml($prefill[$key]) : '';
+};
+?>
+
+<div class="page-title">
+    <h1><?php echo $this->__('Online Revocation') ?></h1>
+</div>
+
+<p><?php echo $this->__('Fill in the following form to electronically submit your revocation. Required fields are marked with <abbr title="%s">*</abbr>.', $this->__('Required field')) ?></p>
+
+<form id="revocation-form"
+      action="<?php echo $formAction ?>"
+      method="post"
+      novalidate>
+
+    <input type="hidden" name="form_key" value="<?php echo $this->escapeHtml($this->getFormKey()) ?>">
+
+    <?php if ($this->isHoneypotEnabled()): ?>
+        <div class="revocation-hp" aria-hidden="true" style="display:none !important; position:absolute; left:-9999px;">
+            <label for="revocation_confirm"><?php echo $this->__('Please leave blank') ?></label>
+            <input type="text" id="revocation_confirm" name="revocation_confirm" value="" tabindex="-1" autocomplete="off">
+        </div>
+    <?php endif ?>
+
+    <fieldset class="group-select">
+        <h2><?php echo $this->__('Order Details') ?></h2>
+
+        <ul class="grid-list">
+            <li>
+                <label for="increment_id" class="required">
+                    <em>*</em><?php echo $this->__('Order Number') ?>
+                </label>
+                <div class="input-box">
+                    <input type="text"
+                           id="increment_id"
+                           name="increment_id"
+                           value="<?php echo $val('increment_id') ?>"
+                           class="input-text required-entry"
+                           aria-required="true"
+                           autocomplete="off"
+                           maxlength="50">
+                </div>
+            </li>
+            <li>
+                <label for="customer_name">
+                    <?php echo $this->__('First and Last Name') ?>
+                </label>
+                <div class="input-box">
+                    <input type="text"
+                           id="customer_name"
+                           name="customer_name"
+                           value="<?php echo $val('customer_name') ?>"
+                           class="input-text"
+                           autocomplete="name"
+                           maxlength="255">
+                </div>
+            </li>
+            <li>
+                <label for="customer_email" class="required">
+                    <em>*</em><?php echo $this->__('Email Address') ?>
+                </label>
+                <div class="input-box">
+                    <input type="email"
+                           id="customer_email"
+                           name="customer_email"
+                           value="<?php echo $val('customer_email') ?>"
+                           class="input-text required-entry validate-email"
+                           aria-required="true"
+                           autocomplete="email"
+                           maxlength="255">
+                </div>
+            </li>
+            <li>
+                <label for="customer_zip" class="required">
+                    <em>*</em><?php echo $this->__('ZIP Code (Billing Address)') ?>
+                </label>
+                <div class="input-box">
+                    <input type="text"
+                           id="customer_zip"
+                           name="customer_zip"
+                           value="<?php echo $val('customer_zip') ?>"
+                           class="input-text required-entry"
+                           aria-required="true"
+                           autocomplete="postal-code"
+                           maxlength="10">
+                </div>
+            </li>
+            <?php $captchaHtml = $this->getCaptchaHtml(); if ($captchaHtml): ?>
+                <li class="captcha">
+                    <?php echo $captchaHtml ?>
+                </li>
+            <?php endif ?>
+        </ul>
+    </fieldset>
+
+    <?php if (count($orderItems) > 0): ?>
+        <fieldset class="group-select">
+            <legend><?php echo $this->__('Items/Services (optional)') ?></legend>
+            <p><?php echo $this->__('Select the items for which you wish to declare the revocation. Without selection the revocation applies to the entire order.') ?></p>
+
+            <table class="data-table revocation-items-table" style="width:100%;margin-top:8px">
+                <colgroup>
+                    <col style="width:32px">
+                    <col>
+                    <col style="width:130px">
+                    <col style="width:80px">
+                    <col style="width:110px">
+                </colgroup>
+                <thead>
+                <tr>
+                    <th style="text-align:center;width:48px">
+                        <div class="checkbox-box" style="display:inline-block">
+                            <input type="checkbox"
+                                   id="revocation-select-all"
+                                   title="<?php echo $this->escapeHtml($this->__('Select all')) ?>">
+                            <label for="revocation-select-all"></label>
+                        </div>
+                    </th>
+                    <th><?php echo $this->__('Product') ?></th>
+                    <th><?php echo $this->__('SKU') ?></th>
+                    <th style="text-align:center"><?php echo $this->__('Ordered') ?></th>
+                    <th style="text-align:center"><?php echo $this->__('Revoke Qty') ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($orderItems as $item): ?>
+                    <?php $itemId = (int) $item['id']; $maxQty = (int) $item['qty']; ?>
+                    <tr>
+                        <td style="text-align:center;vertical-align:middle">
+                            <div class="checkbox-box" style="display:inline-block">
+                                <input type="checkbox"
+                                       id="item_<?php echo $itemId ?>"
+                                       name="item_ids[]"
+                                       value="<?php echo $itemId ?>"
+                                       class="revocation-item-cb"
+                                       data-qty-target="item_qty_<?php echo $itemId ?>">
+                                <label for="item_<?php echo $itemId ?>"></label>
+                            </div>
+                        </td>
+                        <td style="vertical-align:middle">
+                            <label for="item_<?php echo $itemId ?>" style="cursor:pointer;font-weight:normal">
+                                <?php echo $this->escapeHtml($item['name']) ?>
+                            </label>
+                        </td>
+                        <td style="vertical-align:middle;color:#666;font-size:.9em">
+                            <?php echo $this->escapeHtml($item['sku']) ?>
+                        </td>
+                        <td style="text-align:center;vertical-align:middle">
+                            <?php echo $maxQty ?>
+                        </td>
+                        <td style="text-align:center;vertical-align:middle">
+                            <input type="number"
+                                   id="item_qty_<?php echo $itemId ?>"
+                                   name="item_qty[<?php echo $itemId ?>]"
+                                   value="<?php echo $maxQty ?>"
+                                   min="1"
+                                   max="<?php echo $maxQty ?>"
+                                   class="input-text revocation-qty"
+                                   style="width:60px;text-align:center">
+                        </td>
+                    </tr>
+                <?php endforeach ?>
+                </tbody>
+            </table>
+
+            <script type="text/javascript">
+                (function () {
+                    function syncRow(cb) {
+                        var qtyInput = document.getElementById(cb.dataset.qtyTarget);
+                        var row = cb.closest('tr');
+                        if (!qtyInput || !row) return;
+                        var active = cb.checked;
+                        row.style.opacity = active ? '1' : '0.5';
+                        qtyInput.style.color = active ? '' : '#999';
+                    }
+
+                    var checkboxes = document.querySelectorAll('.revocation-item-cb');
+                    var selectAll  = document.getElementById('revocation-select-all');
+
+                    checkboxes.forEach(function (cb) {
+                        syncRow(cb);
+                        cb.addEventListener('change', function () {
+                            syncRow(this);
+                            if (selectAll) {
+                                var all     = Array.from(checkboxes);
+                                var checked = all.filter(function (c) { return c.checked; });
+                                selectAll.indeterminate = checked.length > 0 && checked.length < all.length;
+                                selectAll.checked       = checked.length === all.length;
+                            }
+                        });
+                    });
+
+                    if (selectAll) {
+                        selectAll.addEventListener('change', function () {
+                            checkboxes.forEach(function (cb) {
+                                cb.checked = selectAll.checked;
+                                syncRow(cb);
+                            });
+                        });
+                    }
+                })();
+            </script>
+        </fieldset>
+    <?php endif ?>
+
+    <div class="buttons-set">
+        <button type="submit"
+                class="button btn-revocation-submit"
+                title="<?php echo $this->__('Confirm Revocation') ?>">
+            <span><span><?php echo $this->__('Confirm Revocation') ?></span></span>
+        </button>
+    </div>
+
+</form>

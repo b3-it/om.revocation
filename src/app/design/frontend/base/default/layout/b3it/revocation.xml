@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE layout>
+<layout version="0.1.0">
+
+    <sales_order_view>
+        <reference name="sales.order.info.buttons">
+            <block type="b3it_revocation/order_button"
+                   name="b3it_revocation_order_button"
+                   template="b3it/revocation/button.phtml"/>
+        </reference>
+    </sales_order_view>
+
+    <b3it_revocation_index_index translate="label">
+        <label>Widerruf Formular</label>
+        <reference name="head">
+            <action method="setTitle" translate="title" module="b3it_revocation">
+                <title>Online Revocation</title>
+            </action>
+            <action method="addJs" ifconfig="customer/captcha/enable"><file>mage/captcha.js</file></action>
+        </reference>
+        <reference name="root">
+            <action method="setHeaderTitle" translate="title" module="b3it_revocation">
+                <title>Online Revocation</title>
+            </action>
+        </reference>
+        <reference name="content">
+            <block type="b3it_revocation/revocation"
+                   name="b3it_revocation_form"
+                   template="b3it/revocation/form.phtml"/>
+        </reference>
+    </b3it_revocation_index_index>
+
+    <b3it_revocation_index_success translate="label">
+        <label>Widerruf Erfolgsseite</label>
+        <reference name="head">
+            <action method="setTitle" translate="title" module="b3it_revocation">
+                <title>Revocation Received</title>
+            </action>
+        </reference>
+        <reference name="content">
+            <block type="b3it_revocation/success"
+                   name="b3it_revocation_success"
+                   template="b3it/revocation/success.phtml"/>
+        </reference>
+    </b3it_revocation_index_success>
+
+</layout>

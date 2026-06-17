@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE config>
+<config>
+    <modules>
+        <B3it_Revocation>
+            <version>0.0.3.0</version>
+        </B3it_Revocation>
+    </modules>
+    <global>
+        <models>
+            <b3it_revocation>
+                <class>B3it_Revocation_Model</class>
+                <resourceModel>b3it_revocation_resource</resourceModel>
+            </b3it_revocation>
+            <b3it_revocation_resource>
+                <class>B3it_Revocation_Model_Resource</class>
+                <entities>
+                    <revocation>
+                        <table>b3it_revocation</table>
+                    </revocation>
+                </entities>
+            </b3it_revocation_resource>
+        </models>
+        <resources>
+            <b3it_revocation_setup>
+                <setup>
+                    <module>B3it_Revocation</module>
+                    <class>Mage_Core_Model_Resource_Setup</class>
+                </setup>
+            </b3it_revocation_setup>
+        </resources>
+        <blocks>
+            <b3it_revocation>
+                <class>B3it_Revocation_Block</class>
+            </b3it_revocation>
+        </blocks>
+        <helpers>
+            <b3it_revocation>
+                <class>B3it_Revocation_Helper</class>
+            </b3it_revocation>
+        </helpers>
+        <template>
+            <email>
+                <b3it_revocation_general_confirmation_template translate="label" module="b3it_revocation">
+                    <label>Revocation Confirmation</label>
+                    <file>egov/revocation/confirmation.html</file>
+                    <type>html</type>
+                </b3it_revocation_general_confirmation_template>
+                <b3it_revocation_notification_template translate="label" module="b3it_revocation">
+                    <label>Revocation Internal Notification</label>
+                    <file>egov/revocation/notification.html</file>
+                    <type>html</type>
+                </b3it_revocation_notification_template>
+            </email>
+        </template>
+    </global>
+    <frontend>
+        <routers>
+            <b3it_revocation>
+                <use>standard</use>
+                <args>
+                    <module>B3it_Revocation</module>
+                    <frontName>revocation</frontName>
+                </args>
+            </b3it_revocation>
+        </routers>
+        <layout>
+            <updates>
+                <b3it_revocation>
+                    <file>b3it/revocation.xml</file>
+                </b3it_revocation>
+            </updates>
+        </layout>
+        <translate>
+            <modules>
+                <B3it_Revocation>
+                    <files>
+                        <default>B3it/Revocation.csv</default>
+                    </files>
+                </B3it_Revocation>
+            </modules>
+        </translate>
+    </frontend>
+    <admin>
+        <routers>
+            <adminhtml>
+                <args>
+                    <modules>
+                        <B3it_Revocation_Adminhtml before="Mage_Adminhtml">B3it_Revocation_Adminhtml</B3it_Revocation_Adminhtml>
+                    </modules>
+                </args>
+            </adminhtml>
+        </routers>
+    </admin>
+    <adminhtml>
+        <menu>
+            <sales module="Mage_Sales">
+                <children>
+                    <b3it_revocation module="b3it_revocation">
+                        <title>Revocations</title>
+                        <sort_order>120</sort_order>
+                        <action>adminhtml/revocation/index</action>
+                    </b3it_revocation>
+                </children>
+            </sales>
+        </menu>
+        <acl>
+            <resources>
+                <admin>
+                    <children>
+                        <sales>
+                            <children>
+                                <b3it_revocation module="b3it_revocation">
+                                    <title>Revocations</title>
+                                </b3it_revocation>
+                            </children>
+                        </sales>
+                        <system>
+                            <children>
+                                <config>
+                                    <children>
+                                        <b3it_revocation module="b3it_revocation">
+                                            <title>Revocation Configuration</title>
+                                        </b3it_revocation>
+                                    </children>
+                                </config>
+                            </children>
+                        </system>
+                    </children>
+                </admin>
+            </resources>
+        </acl>
+        <layout>
+            <updates>
+                <b3it_revocation>
+                    <file>b3it/revocation.xml</file>
+                </b3it_revocation>
+            </updates>
+        </layout>
+        <translate>
+            <modules>
+                <B3it_Revocation>
+                    <files>
+                        <default>B3it/Revocation.csv</default>
+                    </files>
+                </B3it_Revocation>
+            </modules>
+        </translate>
+    </adminhtml>
+    <default>
+        <captcha>
+            <frontend>
+                <areas>
+                    <b3it_revocation translate="label" module="b3it_revocation">
+                        <label>Online Revocation</label>
+                    </b3it_revocation>
+                </areas>
+            </frontend>
+        </captcha>
+        <b3it_revocation>
+            <general>
+                <enabled>1</enabled>
+                <revocation_days>14</revocation_days>
+                <rate_limit>10</rate_limit>
+                <rate_limit_window>3600</rate_limit_window>
+                <enable_honeypot>1</enable_honeypot>
+                <sender_email_identity>general</sender_email_identity>
+                <confirmation_template>b3it_revocation_general_confirmation_template</confirmation_template>
+                <confirmation_subject><![CDATA[Confirmation of Your Revocation]]></confirmation_subject>
+                <confirmation_text><![CDATA[We have received your revocation. It will be processed as soon as possible.]]></confirmation_text>
+            </general>
+            <notification>
+                <enabled>0</enabled>
+                <recipient_email></recipient_email>
+                <recipient_name></recipient_name>
+                <template>b3it_revocation_notification_template</template>
+            </notification>
+        </b3it_revocation>
+    </default>
+</config>
