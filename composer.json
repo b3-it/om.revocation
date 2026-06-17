@@ -11,7 +11,8 @@
         "map": [
             ["src/app/code/local/B3it/Revocation", "app/code/local/B3it/Revocation"],
             ["src/app/design/adminhtml/base/default/layout/b3it/revocation.xml", "app/design/adminhtml/base/default/layout/b3it/revocation.xml"],
-            ["src/app/design/adminhtml/base/default/template/b3it/revocation", "app/design/adminhtml/base/default/template/b3it/revocation"],
+            ["src/app/design/frontend/base/default/layout/b3it/revocation.xml", "app/design/frontend/base/default/layout/b3it/revocation.xml"],
+            ["src/app/design/frontend/base/default/template/b3it/revocation", "app/design/frontend/base/default/template/b3it/revocation"],
             ["src/app/etc/modules/B3it_Revocation.xml", "app/etc/modules/B3it_Revocation.xml"],
             ["src/app/locale/de_DE/B3it/Revocation.csv", "app/locale/de_DE/B3it/Revocation.csv"]
         ]
