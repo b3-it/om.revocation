@@ -1,9 +1,24 @@
+<!--@subject New Online Revocation Received! @-->
+<!--@vars
+{"var store_name":"Store Name",
+"var increment_id":"Order Id",
+"var ip_address":"IP-Address",
+"var item_ids":"Item IDs",
+"var created_at":"Created At (datetime)",
+"var customer_name":"Customer Name",
+"var customer_email":"Customer E-Mail",
+"var customer_zip":"Customer Zip"}
+@-->
+
+<!--@styles
+@-->
+
 {{template config_path="design/email/header"}}
-{{var non_inline_styles}}
+{{inlinecss file="email-inline.css"}}
 
-<h1>New Online Cancellation Received</h1>
+<h1>New Online Revocation Received</h1>
 
-<p>A new cancellation has been submitted in the <strong>{{var store_name}}</strong> store.</p>
+<p>A new revocation has been submitted in the <strong>{{var store_name}}</strong> store.</p>
 
 <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse; margin: 16px 0;">
     <tr>
@@ -36,6 +51,6 @@
     </tr>
 </table>
 
-<p>Please process this cancellation promptly in the <a href="{{store url="adminhtml/revocation/index"}}">backend</a>.</p>
+<p>Please process this revocation promptly in the <a href="{{store url="adminhtml/revocation/index"}}">backend</a>.</p>
 
 {{template config_path="design/email/footer"}}

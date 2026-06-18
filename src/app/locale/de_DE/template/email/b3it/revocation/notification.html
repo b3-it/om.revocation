@@ -1,5 +1,20 @@
+<!--@subject Neuer Online-Widerruf eingegangen! @-->
+<!--@vars
+{"var store_name":"Store Name",
+"var increment_id":"Order Id",
+"var ip_address":"IP-Address",
+"var item_ids":"Item IDs",
+"var created_at":"Created At (datetime)",
+"var customer_name":"Customer Name",
+"var customer_email":"Customer E-Mail",
+"var customer_zip":"Customer Zip"}
+@-->
+
+<!--@styles
+@-->
+
 {{template config_path="design/email/header"}}
-{{var non_inline_styles}}
+{{inlinecss file="email-inline.css"}}
 
 <h1>Neuer Online-Widerruf eingegangen</h1>
 

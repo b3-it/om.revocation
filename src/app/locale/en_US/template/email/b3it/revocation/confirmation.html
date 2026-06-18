@@ -1,7 +1,18 @@
-{{template config_path="design/email/header"}}
-{{var non_inline_styles}}
+<!--@subject Confirmation of Your Online Revocation! @-->
+<!--@vars
+{"var store_name":"Store Name",
+"var increment_id":"Order Id",
+"var confirmation_text":"Confirmation Text",
+"var created_at":"Created At (datetime)",
+"var customer_name":"Customer Name"}
+@-->
 
-<h1>Confirmation of Your Online Cancellation</h1>
+<!--@styles
+@-->
+{{template config_path="design/email/header"}}
+{{inlinecss file="email-inline.css"}}
+
+<h1>Confirmation of Your Online Revocation</h1>
 
 <p>{{depend customer_name}}Dear {{var customer_name}},{{/depend}}{{depend !customer_name}}Dear Customer,{{/depend}}</p>
 
@@ -24,7 +35,7 @@
 
 <p>{{var confirmation_text}}</p>
 
-<p>Please keep this email as proof of your cancellation.</p>
+<p>Please keep this email as proof of your revocation.</p>
 
 <p>Kind regards,<br>{{var store_name}}</p>
 

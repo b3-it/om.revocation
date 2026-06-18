@@ -1,5 +1,17 @@
+<!--@subject Bestätigung Ihres Online-Widerrufs! @-->
+<!--@vars
+{"var store_name":"Store Name",
+"var increment_id":"Order Id",
+"var confirmation_text":"Confirmation Text",
+"var created_at":"Created At (datetime)",
+"var customer_name":"Customer Name"}
+@-->
+
+<!--@styles
+@-->
+
 {{template config_path="design/email/header"}}
-{{var non_inline_styles}}
+{{inlinecss file="email-inline.css"}}
 
 <h1>Bestätigung Ihres Online-Widerrufs</h1>
 
