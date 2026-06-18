@@ -1,0 +1,31 @@
+{{template config_path="design/email/header"}}
+{{var non_inline_styles}}
+
+<h1>Confirmation of Your Online Cancellation</h1>
+
+<p>{{depend customer_name}}Dear {{var customer_name}},{{/depend}}{{depend !customer_name}}Dear Customer,{{/depend}}</p>
+
+<p>We confirm receipt of your online cancellation with the following details:</p>
+
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse; margin: 16px 0;">
+    <tr>
+        <td style="padding: 4px 8px; font-weight: bold; width: 200px;">Order Number:</td>
+        <td style="padding: 4px 8px;">{{var increment_id}}</td>
+    </tr>
+    <tr>
+        <td style="padding: 4px 8px; font-weight: bold;">Received On:</td>
+        <td style="padding: 4px 8px;">{{var created_at}}</td>
+    </tr>
+    <tr>
+        <td style="padding: 4px 8px; font-weight: bold;">Store:</td>
+        <td style="padding: 4px 8px;">{{var store_name}}</td>
+    </tr>
+</table>
+
+<p>{{var confirmation_text}}</p>
+
+<p>Please keep this email as proof of your cancellation.</p>
+
+<p>Kind regards,<br>{{var store_name}}</p>
+
+{{template config_path="design/email/footer"}}
