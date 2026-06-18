@@ -1,0 +1,31 @@
+{{template config_path="design/email/header"}}
+{{var non_inline_styles}}
+
+<h1>Bestätigung Ihres Online-Widerrufs</h1>
+
+<p>{{depend customer_name}}Sehr geehrte/r {{var customer_name}},{{/depend}}{{depend !customer_name}}Sehr geehrte Kundin, sehr geehrter Kunde,{{/depend}}</p>
+
+<p>wir bestätigen den Eingang Ihres Online-Widerrufs mit folgenden Angaben:</p>
+
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse; margin: 16px 0;">
+    <tr>
+        <td style="padding: 4px 8px; font-weight: bold; width: 200px;">Bestellnummer:</td>
+        <td style="padding: 4px 8px;">{{var increment_id}}</td>
+    </tr>
+    <tr>
+        <td style="padding: 4px 8px; font-weight: bold;">Eingegangen am:</td>
+        <td style="padding: 4px 8px;">{{var created_at}}</td>
+    </tr>
+    <tr>
+        <td style="padding: 4px 8px; font-weight: bold;">Shop:</td>
+        <td style="padding: 4px 8px;">{{var store_name}}</td>
+    </tr>
+</table>
+
+<p>{{var confirmation_text}}</p>
+
+<p>Bitte bewahren Sie diese E-Mail als Nachweis Ihres Widerrufs auf.</p>
+
+<p>Mit freundlichen Grüßen<br>{{var store_name}}</p>
+
+{{template config_path="design/email/footer"}}
