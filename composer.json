@@ -14,7 +14,9 @@
             ["src/app/design/frontend/base/default/layout/b3it/revocation.xml", "app/design/frontend/base/default/layout/b3it/revocation.xml"],
             ["src/app/design/frontend/base/default/template/b3it/revocation", "app/design/frontend/base/default/template/b3it/revocation"],
             ["src/app/etc/modules/B3it_Revocation.xml", "app/etc/modules/B3it_Revocation.xml"],
-            ["src/app/locale/de_DE/B3it/Revocation.csv", "app/locale/de_DE/B3it/Revocation.csv"]
+            ["src/app/locale/de_DE/B3it/Revocation.csv", "app/locale/de_DE/B3it/Revocation.csv"],
+            ["src/app/locale/de_DE/template/email/b3it/revocation", "app/locale/de_DE/template/email/b3it/revocation"],
+            ["src/app/locale/en_US/template/email/b3it/revocation", "app/locale/en_US/template/email/b3it/revocation"]
         ]
     },
     "require": {
